@@ -96,7 +96,7 @@ async function classifyChunk(
   const tagName = `untrusted_page_content_${crypto.randomUUID()}`;
 
   try {
-    const result = await generateObject({
+    const result = await generateObject({ allowSystemInMessages: true,
       model,
       schema: injectionGuardSchema,
       system: buildGuardSystemPrompt(tagName),

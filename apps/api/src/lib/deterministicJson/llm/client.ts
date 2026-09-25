@@ -56,7 +56,7 @@ export async function generateCode(
 ): Promise<Generation> {
   let res;
   try {
-    res = await generateText({
+    res = await generateText({ allowSystemInMessages: true,
       model: getModel(CODEGEN_MODEL, "vertex"),
       messages,
       temperature: 1.0, // even though it would be nice to have more deterministic output, google recommends keeping this at 1 for complex tasks
@@ -75,7 +75,7 @@ export async function pickSnippets(
 ): Promise<string[]> {
   let res;
   try {
-    res = await generateText({
+    res = await generateText({ allowSystemInMessages: true,
       model: getModel(ANCHOR_MODEL, "groq"),
       messages,
       temperature: 0,
@@ -206,7 +206,7 @@ export function makeAskLlm(
 
       let raw = "";
       try {
-        const res = await generateText({
+        const res = await generateText({ allowSystemInMessages: true,
           model: getModel(LIGHT_MODEL, "groq"),
           temperature: 0,
           maxOutputTokens: ASK_LLM_MAX_TOKENS,

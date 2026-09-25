@@ -135,7 +135,7 @@ async function callGemini(args: {
       JUDGE_ATTEMPT_TIMEOUT_MS,
     );
     try {
-      const result = await generateText({
+      const result = await generateText({ allowSystemInMessages: true,
         model: judgeModel,
         system: SYSTEM_PROMPT,
         prompt: args.userBlock,

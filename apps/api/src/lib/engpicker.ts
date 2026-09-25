@@ -68,7 +68,7 @@ async function evaluateURL(
   logger.info("Scrape completed, waiting for AI evaluation");
 
   // Use GPT-4o-mini to evaluate if the scrape was actually successful
-  const evaluationResult = await generateObject({
+  const evaluationResult = await generateObject({ allowSystemInMessages: true,
     model: getModel("gpt-4o-mini", "openai"),
     schema: z.object({
       is_successful: z.boolean(),

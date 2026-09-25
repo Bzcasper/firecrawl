@@ -350,7 +350,7 @@ export async function generateCompletions({
 
     if (mode === "no-object") {
       try {
-        const result = await generateText({
+        const result = await generateText({ allowSystemInMessages: true,
           model: currentModel,
           prompt: options.prompt + (markdown ? `\n\nData:${markdown}` : ""),
           system: options.systemPrompt,
@@ -456,7 +456,7 @@ export async function generateCompletions({
               ? currentModel
               : currentModel.modelId;
           try {
-            const result = await generateText({
+            const result = await generateText({ allowSystemInMessages: true,
               model: currentModel,
               prompt: options.prompt + (markdown ? `\n\nData:${markdown}` : ""),
               system: options.systemPrompt,
@@ -626,7 +626,7 @@ export async function generateCompletions({
         }
 
         try {
-          const { text: fixedText, usage: repairUsage } = await generateText({
+          const { text: fixedText, usage: repairUsage } = await generateText({ allowSystemInMessages: true,
             model: currentModel,
             prompt: `Fix this JSON that had the following error: ${error}\n\nOriginal text:\n${text}\n\nReturn only the fixed JSON, no explanation.`,
             system:

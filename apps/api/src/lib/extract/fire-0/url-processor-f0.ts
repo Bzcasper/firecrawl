@@ -19,7 +19,7 @@ export async function generateBasicCompletion_FO(
   prompt: string,
   metadata: { teamId: string; extractId?: string },
 ) {
-  const { text } = await generateText({
+  const { text } = await generateText({ allowSystemInMessages: true,
     model: getModel("gpt-4o-mini"),
     prompt: prompt,
     temperature: 0,

@@ -511,7 +511,7 @@ async function fetchProfile(
   xUrl: XTwitterProfileUrl,
   meta: Meta,
 ): Promise<XTwitterProfileData> {
-  const { output } = await generateText({
+  const { output } = await generateText({ allowSystemInMessages: true,
     model: xai.responses(XAI_RESPONSES_MODEL),
     maxOutputTokens: 20000,
     tools: {
@@ -547,7 +547,7 @@ async function fetchPost(
         enableImageUnderstanding: true,
       };
 
-  const { output } = await generateText({
+  const { output } = await generateText({ allowSystemInMessages: true,
     model: xai.responses(XAI_RESPONSES_MODEL),
     maxOutputTokens: 20000,
     tools: {

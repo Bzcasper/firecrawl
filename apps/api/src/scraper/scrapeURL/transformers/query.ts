@@ -63,7 +63,7 @@ ${escapePromptTags(indexedLines)}
 
   const start = Date.now();
   try {
-    const result = await generateText({
+    const result = await generateText({ allowSystemInMessages: true,
       model,
       system: querySystemPrompt,
       prompt: queryPrompt,
@@ -161,7 +161,7 @@ ${escapePromptTags(markdown)}
   for (const { name, model } of modelChain) {
     const start = Date.now();
     try {
-      const result = await generateText({
+      const result = await generateText({ allowSystemInMessages: true,
         model,
         system: querySystemPrompt,
         prompt: queryPrompt,

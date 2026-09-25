@@ -89,7 +89,7 @@ export async function enhanceBrandingWithLLM(
     );
     const schema = getBrandingEnhancementSchema(hasLogoCandidates);
 
-    const result = await generateObject({
+    const result = await generateObject({ allowSystemInMessages: true,
       model,
       schema,
       providerOptions: {

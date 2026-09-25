@@ -358,7 +358,7 @@ export async function executePromptViaBrowserAgent(
     : undefined;
 
   try {
-    const result = await generateText({
+    const result = await generateText({ allowSystemInMessages: true,
       model: getModel("gemini-3.5-flash", hasVertex() ? "vertex" : "google"),
       system: SYSTEM_PROMPT,
       messages: [
